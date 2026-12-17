@@ -5,6 +5,26 @@ CREATE DATABASE IF NOT EXISTS internships;
 
 USE internships;
 
+USE internships;
+
+CREATE TABLE IF NOT EXISTS internships (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    company VARCHAR(255) NOT NULL,
+    description TEXT,
+    location VARCHAR(255),
+    published BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS candidates (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    field_of_study VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Optional: Insert sample data (uncomment to use)
 -- Note: Run this AFTER starting the app once so tables are created
 
