@@ -29,19 +29,19 @@ public class CandidateService {
 
     public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
         return candidateRepository.findAll().stream()
-                .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
+                .filter(c -> c.getFieldOfStudy() != null && c.getFieldOfStudy().toLowerCase(Locale.ROOT).contains(fieldOfStudy.toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
     }
 
     public List<Candidate> getCandidatesByName(String name) {
         return candidateRepository.findAll().stream()
-                .filter(c -> c.getName().toLowerCase(Locale.ROOT).contains(name.toLowerCase(Locale.ROOT)))
+                .filter(c -> c.getName() != null && c.getName().toLowerCase(Locale.ROOT).contains(name.toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
     }
 
     public List<Candidate> getCandidatesByEmail(String email) {
         return candidateRepository.findAll().stream()
-                .filter(c -> c.getEmail().toLowerCase(Locale.ROOT).contains(email.toLowerCase(Locale.ROOT)))
+                .filter(c -> c.getEmail() != null && c.getEmail().toLowerCase(Locale.ROOT).contains(email.toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
     }
 
