@@ -37,6 +37,18 @@ public class CandidateController {
         return ResponseEntity.ok(candidates);
     }
 
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Candidate>> getCandidatesByName(@PathVariable String name) {
+        List<Candidate> candidates = candidateService.getCandidatesByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+
+    @GetMapping("/search/email/{email}")
+    public ResponseEntity<List<Candidate>> getCandidatesByEmail(@PathVariable String email) {
+        List<Candidate> candidates = candidateService.getCandidatesByEmail(email);
+        return ResponseEntity.ok(candidates);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
         Candidate candidate = candidateService.getCandidateById(id);
