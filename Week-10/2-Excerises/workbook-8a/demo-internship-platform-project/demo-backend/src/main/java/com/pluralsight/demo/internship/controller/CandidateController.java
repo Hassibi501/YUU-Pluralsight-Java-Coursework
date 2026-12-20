@@ -2,7 +2,6 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.service.CandidateService;
-import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,8 +19,21 @@ public class CandidateController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates() {
-        List<Candidate> candidates = candidateService.getAllCandidates();
+    public ResponseEntity<List<Candidate>> getAllCandidates(
+            @RequestParam(required = false) String fieldOfStudy,
+            @RequestParam(required = false) String name) {
+
+        List<Candidate> candidates;
+
+        if (fieldOfStudy != null) {
+            candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        } else if (name != null) {
+            candidates = candidateService.getCandidatesByName(name);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
+
+
         return ResponseEntity.ok(candidates);
     }
 
