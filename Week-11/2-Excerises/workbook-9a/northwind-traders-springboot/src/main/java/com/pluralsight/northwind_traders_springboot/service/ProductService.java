@@ -58,7 +58,7 @@ public class ProductService {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 
-    public List<Product> getProductsByCategory(Long categoryId) {
+    public List<Product> getProductsByCategory(int categoryId) {
         return productRepository.findByCategoryId(categoryId);
     }
 
