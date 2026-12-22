@@ -11,7 +11,7 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByNameContainingIgnoreCase(String name);
 
-    List<Product> findByCategoryContainingIgnoreCase(String category);
+    List<Product> findByCategoryId(Long category);
 
     List<Product> findByPrice(BigDecimal price);
 

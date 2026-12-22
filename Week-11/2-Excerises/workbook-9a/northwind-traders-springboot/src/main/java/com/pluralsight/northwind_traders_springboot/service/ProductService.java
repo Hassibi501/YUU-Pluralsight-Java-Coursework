@@ -43,7 +43,7 @@ public class ProductService {
 
         Product existing = existingOptional.get();
         existing.setName(updatedProduct.getName());
-        existing.setCategory(updatedProduct.getCategory());
+        existing.setCategoryId(updatedProduct.getCategoryId());
         existing.setPrice(updatedProduct.getPrice());
 
         Product saved = productRepository.save(existing);
@@ -58,8 +58,8 @@ public class ProductService {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 
-    public List<Product> getProductsByCategory(String category) {
-        return productRepository.findByCategoryContainingIgnoreCase(category);
+    public List<Product> getProductsByCategory(Long categoryId) {
+        return productRepository.findByCategoryId(categoryId);
     }
 
     public List<Product> getProductsByPrice(BigDecimal price) {
