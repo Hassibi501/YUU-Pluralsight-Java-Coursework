@@ -1,6 +1,7 @@
 package com.pluralsight.northwind_traders_springboot.service;
 
 
+import com.pluralsight.northwind_traders_springboot.dto.ActiveDiscountResponse;
 import com.pluralsight.northwind_traders_springboot.model.Product;
 import com.pluralsight.northwind_traders_springboot.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -8,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -66,10 +66,10 @@ public class ProductService {
         return productRepository.findByPrice(price);
     }
 
-    public Map<String, Object> getActiveDiscount() {
-        return Map.of(
-                "name", discountService.getName(),
-                "percentage", discountService.getPercentage()
+    public ActiveDiscountResponse getActiveDiscount() {
+        return new ActiveDiscountResponse(
+                discountService.getName(),
+                discountService.getPercentage()
         );
     }
 }

@@ -1,5 +1,6 @@
 package com.pluralsight.northwind_traders_springboot.controller;
 
+import com.pluralsight.northwind_traders_springboot.dto.ActiveDiscountResponse;
 import com.pluralsight.northwind_traders_springboot.model.Product;
 import com.pluralsight.northwind_traders_springboot.service.ProductService;
 import org.springframework.http.ResponseEntity;
@@ -7,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/products")
@@ -46,7 +46,7 @@ public class ProductController {
     }
 
     @GetMapping("/discount")
-    public Map<String, Object> getActiveDiscount() {
+    public ActiveDiscountResponse getActiveDiscount() {
         return productService.getActiveDiscount();
     }
 
