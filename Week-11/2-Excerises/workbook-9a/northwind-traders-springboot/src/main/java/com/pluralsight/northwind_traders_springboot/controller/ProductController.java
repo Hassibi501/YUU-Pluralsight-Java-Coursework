@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/products")
@@ -42,6 +43,11 @@ public class ProductController {
     @GetMapping("/price/{price}")
     public ResponseEntity<List<Product>> getProductsByPrice(@PathVariable BigDecimal price) {
         return ResponseEntity.ok(productService.getProductsByPrice(price));
+    }
+
+    @GetMapping("/discount")
+    public Map<String, Object> getActiveDiscount() {
+        return productService.getActiveDiscount();
     }
 
     @PostMapping

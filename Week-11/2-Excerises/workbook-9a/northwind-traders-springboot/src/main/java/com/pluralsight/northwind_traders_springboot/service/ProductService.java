@@ -3,18 +3,23 @@ package com.pluralsight.northwind_traders_springboot.service;
 
 import com.pluralsight.northwind_traders_springboot.model.Product;
 import com.pluralsight.northwind_traders_springboot.repository.ProductRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
+    private final DiscountService discountService;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, @Qualifier("holidayDiscountService") DiscountService discountService) {
         this.productRepository = productRepository;
+        this.discountService = discountService;
+        System.out.printf("\nProductService is using the %s discount (%.2f%%)\n\n", discountService.getName(), discountService.getPercentage());
     }
 
     public List<Product> getAllProducts() {
@@ -59,5 +64,12 @@ public class ProductService {
 
     public List<Product> getProductsByPrice(BigDecimal price) {
         return productRepository.findByPrice(price);
+    }
+
+    public Map<String, Object> getActiveDiscount() {
+        return Map.of(
+                "name", discountService.getName(),
+                "percentage", discountService.getPercentage()
+        );
     }
 }
