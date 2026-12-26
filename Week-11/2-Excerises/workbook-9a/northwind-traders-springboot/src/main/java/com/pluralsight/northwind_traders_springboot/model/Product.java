@@ -17,7 +17,7 @@ public class Product {
     private String name;
 
     @Column(name = "CategoryID")
-    private int categoryId;
+    private Integer categoryId;
 
     @Column(name = "UnitPrice")
     private BigDecimal price;
@@ -38,11 +38,11 @@ public class Product {
         this.name = name;
     }
 
-    public int getCategoryId() {
+    public Integer getCategoryId() {
         return categoryId;
     }
 
-    public void setCategoryId(int categoryId) {
+    public void setCategoryId(Integer categoryId) {
         this.categoryId = categoryId;
     }
 

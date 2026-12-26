@@ -31,10 +31,13 @@ public class ProductService {
     }
 
     public Product createProduct(Product product) {
+        validateAndFormatProduct(product);
         return productRepository.save(product);
     }
 
     public Optional<Product> updateProduct(Long id, Product updatedProduct) {
+        validateAndFormatProduct(updatedProduct);
+
         Optional<Product> existingOptional = productRepository.findById(id);
 
         if (existingOptional.isEmpty()) {
@@ -71,5 +74,24 @@ public class ProductService {
                 discountService.getName(),
                 discountService.getPercentage()
         );
+    }
+
+    private void validateAndFormatProduct(Product product) {
+        // 1. Reject null or blank name
+        if (product.getName() == null || product.getName().isBlank()) {
+            throw new IllegalArgumentException("Product name is mandatory");
+        }
+
+        // 2. Reject null categoryId, or categoryId < 1 or > 8
+        if (product.getCategoryId() == null || product.getCategoryId() < 1 || product.getCategoryId() > 8) {
+            throw new IllegalArgumentException("Category id is invalid");
+        }
+
+        // 3. Reject null price, or price <= 0 (hint: price.compareTo(BigDecimal.ZERO) <= 0)
+        if (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Price is invalid");
+        }
+        // 4. Format price to 2 decimal places:
+        product.setPrice(product.getPrice().setScale(2, BigDecimal.ROUND_HALF_UP));
     }
 }
